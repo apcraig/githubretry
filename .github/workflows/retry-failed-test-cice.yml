@@ -93,5 +93,5 @@ jobs:
             echo "Waiting ${DELAY} seconds before retry..."
             sleep "$DELAY"
 
-            gh run rerun "$RUN_ID" --failed
+            gh run rerun "$RUN_ID" --failed --repo "$GITHUB_REPOSITORY"
           fi
