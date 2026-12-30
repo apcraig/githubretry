@@ -59,7 +59,7 @@ jobs:
             exit 0
           fi
 
-          # Count successful and failed jobs 
+          # Count successful and failed jobs
           PASSED=$(echo "$MATRIX" | jq \
             '[.[] | select(.conclusion == "success")] | length')
 
