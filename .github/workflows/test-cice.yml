@@ -85,11 +85,13 @@ jobs:
       - name: clone
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          path: CICE
           submodules: 'recursive'
       - name: create directories
         shell: /bin/bash {0}
         run: |
-          ln -s "${GITHUB_WORKSPACE}/../CICE" "${HOME}/cice"
+          rm -rf "${HOME}/cice"
+          ln -s "${GITHUB_WORKSPACE}/CICE" "${HOME}/cice"
           mkdir -p ${HOME}/cice-dirs/runs ${HOME}/cice-dirs/baseline ${HOME}/cice-dirs/input
 #          ls -al ${HOME}/
 #          ls -al ${GITHUB_WORKSPACE}/
