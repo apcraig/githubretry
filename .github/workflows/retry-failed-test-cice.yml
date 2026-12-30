@@ -43,7 +43,7 @@ jobs:
           JOBS=$(gh api \
             "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}/jobs?filter=latest&per_page=100")
 
-          # Select the CICE matrix jobs 
+          # Select the CICE matrix jobs
           MATRIX=$(echo "$JOBS" | jq \
             '[.jobs[] | select(.name | startswith("CICETesting"))]')
 
