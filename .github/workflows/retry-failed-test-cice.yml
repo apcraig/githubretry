@@ -51,7 +51,7 @@ jobs:
 
           echo "Found ${TOTAL} CICE matrix jobs:"
           echo "$MATRIX" | jq -r \
-            '.[] | "\(.name): \(.conclusion) | runner: \(.runner_name) | runner_id: \(.runner_id) | steps: \(.steps | length)"'
+            '.[] | "\(.name): \(.conclusion) | runner_id: \(.runner_id) | steps: \(.steps | length)"'
 
           if [ "$TOTAL" -ne "$EXPECTED_JOBS" ]; then
             echo "Expected ${EXPECTED_JOBS} matrix jobs, found ${TOTAL}."
