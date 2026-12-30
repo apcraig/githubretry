@@ -1,6 +1,6 @@
 #!/usr/bin/env -S csh -f
 
-#set pd0 = `date -u "+%s%N"`
+###set pd0 = `date -u "+%s%N"`
 
 set ICE_SANDBOX = `pwd`
 set ICE_VERSION = unknown
