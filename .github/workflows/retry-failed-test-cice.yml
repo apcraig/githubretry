@@ -68,7 +68,7 @@ jobs:
           # Failed jobs that actually started executing
           STARTED_FAILED=$(echo "$MATRIX" | jq \
             '[.[] |
-              select(.conclusion != "success" and ((.steps | length) > 0 or .runner_name != null))
+              select(.conclusion != "success" and ((.runner_id // 0) != 0 or ((.steps // []) | length) > 0))
             ] | length')
 
           echo "Matrix jobs: ${TOTAL}"
